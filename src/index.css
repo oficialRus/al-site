@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream-100 text-charcoal-900 font-sans;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif;
+  }
+
+  ::selection {
+    @apply bg-gold-300 text-charcoal-900;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-cream-200;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-mocha-400 rounded-full;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-7 py-3.5 bg-charcoal-900 text-cream-100 text-sm font-sans font-medium tracking-wide rounded-full transition-all duration-300 hover:bg-mocha-700 hover:scale-[0.98] active:scale-[0.96];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-7 py-3.5 bg-transparent border border-charcoal-900 text-charcoal-900 text-sm font-sans font-medium tracking-wide rounded-full transition-all duration-300 hover:bg-charcoal-900 hover:text-cream-100 hover:scale-[0.98] active:scale-[0.96];
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center gap-2 px-7 py-3.5 bg-gold-400 text-charcoal-900 text-sm font-sans font-medium tracking-wide rounded-full transition-all duration-300 hover:bg-gold-500 hover:scale-[0.98] active:scale-[0.96];
+  }
+
+  .btn-outline-gold {
+    @apply inline-flex items-center gap-2 px-7 py-3.5 bg-transparent border border-gold-400 text-gold-600 text-sm font-sans font-medium tracking-wide rounded-full transition-all duration-300 hover:bg-gold-400 hover:text-charcoal-900 hover:scale-[0.98];
+  }
+
+  .section-title {
+    @apply font-serif text-heading-sm md:text-heading font-light text-charcoal-900 leading-tight;
+  }
+
+  .section-subtitle {
+    @apply font-sans text-sm text-mocha-400 tracking-widest uppercase;
+  }
+
+  .container-brand {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .product-card {
+    @apply relative bg-cream-200 rounded-2xl overflow-hidden cursor-pointer transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_60px_rgba(0,0,0,0.08)];
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 text-[10px] font-sans font-medium tracking-widest uppercase rounded-full;
+  }
+
+  .badge-hit {
+    @apply badge bg-gold-400 text-charcoal-900;
+  }
+
+  .badge-new {
+    @apply badge bg-charcoal-900 text-cream-100;
+  }
+
+  .badge-sale {
+    @apply badge bg-mocha-500 text-cream-100;
+  }
+
+  .divider {
+    @apply w-12 h-px bg-gold-400 my-4;
+  }
+
+  .input-brand {
+    @apply w-full px-4 py-3 bg-cream-200 border border-cream-400 text-charcoal-900 text-sm rounded-xl outline-none transition-all duration-200 focus:border-gold-400 focus:ring-2 focus:ring-gold-300 focus:ring-opacity-30 placeholder:text-mocha-400;
+  }
+
+  .chip {
+    @apply inline-flex items-center px-4 py-2 text-sm font-sans text-charcoal-900 border border-cream-400 rounded-full cursor-pointer transition-all duration-200 hover:border-gold-400 hover:text-gold-600 hover:bg-cream-200 whitespace-nowrap;
+  }
+
+  .chip-active {
+    @apply chip border-gold-400 bg-gold-400 text-charcoal-900;
+  }
+
+  .nav-link {
+    @apply text-sm font-sans text-charcoal-800 hover:text-gold-500 transition-colors duration-200 relative;
+  }
+}
+
+/* Smooth page transitions */
+.page-enter {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* Custom slider styles */
+.swiper-pagination-bullet {
+  @apply bg-mocha-400 opacity-40;
+}
+.swiper-pagination-bullet-active {
+  @apply bg-gold-400 opacity-100;
+}
+
+/* Line clamp utility */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
